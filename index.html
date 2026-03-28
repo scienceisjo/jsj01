@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>물과 에탄올 분리하기 🔬 가상 실험실</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f0f4ff;
+  --bg2: #e4eaf8;
+  --bg3: #d8e0f5;
+  --panel: #ffffff;
+  --panel2: #f5f7ff;
+  --border: #c5d0ee;
+  --accent: #2563eb;
+  --accent2: #1d4ed8;
+  --green: #059669;
+  --green-bg: #ecfdf5;
+  --yellow: #b45309;
+  --yellow-bg: #fffbeb;
+  --red: #dc2626;
+  --red-bg: #fef2f2;
+  --purple: #7c3aed;
+  --purple-bg: #f5f3ff;
+  --cyan: #0891b2;
+  --cyan-bg: #ecfeff;
+  --text: #1e2a4a;
+  --text2: #374151;
+  --text3: #6b7280;
+  --text4: #9ca3af;
+  --ethanol: #7c3aed;
+  --water: #0891b2;
+  --shadow: 0 2px 12px rgba(37,99,235,0.10);
+  --shadow-lg: 0 8px 32px rgba(37,99,235,0.14);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* HEADER */
+.header {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #2563eb 100%);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 16px rgba(29,78,216,0.3);
+}
+
+.header-title { display: flex; align-items: center; gap: 12px; }
+.flask-icon { font-size: 28px; }
+
+.header h1 {
+  font-size: 17px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.header h1 small {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.75);
+  margin-top: 1px;
+}
+
+/* PROGRESS BAR */
+.progress-bar {
+  background: #ffffff;
+  border-bottom: 2px solid var(--border);
+  padding: 10px 24px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  overflow-x: auto;
+  box-shadow: var(--shadow);
+}
+
+.phase-step { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+.phase-dot {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700;
+  color: var(--text3);
+  transition: all 0.3s;
+  cursor: pointer;
+  background: var(--panel2);
+}
+
+.phase-dot.active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.2);
+}
+
+.phase-dot.completed {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+}
+
+.phase-dot.locked { opacity: 0.45; cursor: not-allowed; }
+
+.phase-label { font-size: 12px; color: var(--text3); white-space: nowrap; font-weight: 500; }
+.phase-label.active { color: var(--accent2); font-weight: 700; }
+.phase-label.completed { color: var(--green); font-weight: 600; }
+
+.phase-arrow { color: var(--text4); font-size: 18px; padding: 0 2px; }
+
+/* MAIN */
+.main { max-width: 1200px; margin: 0 auto; padding: 24px; }
+
+/* PHASE PANELS */
+.phase-panel { display: none; animation: fadeIn 0.4s ease; }
+.phase-panel.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* CARDS */
+.card {
+  background: var(--panel);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+
+.card-title {
+  font-size: 15px; font-weight: 700;
+  color: var(--accent2);
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.badge {
+  background: #dbeafe;
+  border: 1px solid #bfdbfe;
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-size: 11px;
+  color: var(--accent2);
+  font-weight: 600;
+}
+
+/* SECTION HEADER */
+.section-header {
+  display: flex; align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 18px; flex-wrap: wrap; gap: 10px;
+}
+
+.section-title { font-size: 20px; font-weight: 900; color: var(--text); }
+.section-subtitle { font-size: 13px; color: var(--text3); margin-top: 4px; }
+
+/* SAFETY */
+.safety-list { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+
+.safety-item {
+  background: var(--panel2);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px; font-weight: 500;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 6px;
+  transition: all 0.2s;
+  color: var(--text2);
+  user-select: none;
+}
+
+.safety-item:hover { border-color: var(--accent); background: #eff6ff; }
+
+.safety-item.checked {
+  border-color: var(--green);
+  background: var(--green-bg);
+  color: var(--green);
+}
+
+/* ASSEMBLY */
+.assembly-area {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 18px;
+  min-height: 500px;
+}
+
+.parts-tray {
+  background: var(--bg2);
+  border: 1.5px dashed var(--border);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.parts-tray h3 {
+  font-size: 11px; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 1px;
+  margin-bottom: 10px; font-weight: 700;
+}
+
+.part-item {
+  background: var(--panel);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 7px;
+  cursor: grab;
+  font-size: 12px; font-weight: 500;
+  color: var(--text2);
+  display: flex; align-items: center; gap: 6px;
+  transition: all 0.2s;
+  user-select: none;
+  line-height: 1.4;
+}
+
+.part-item:hover { border-color: var(--accent); background: #eff6ff; transform: translateX(2px); }
+.part-item.placed { opacity: 0.35; cursor: not-allowed; pointer-events: none; background: var(--bg3); }
+
+.experiment-stage {
+  background: #f8fbff;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  min-height: 500px;
+}
+
+/* SVG drop zones */
+.drop-zone-label {
+  font-size: 10px;
+  fill: rgba(37,99,235,0.55);
+  text-anchor: middle;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+/* SIM LAYOUT */
+.sim-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+/* FLASK VIZ */
+.flask-viz {
+  background: var(--panel);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex; flex-direction: column; align-items: center;
+  min-height: 420px;
+  box-shadow: var(--shadow);
+}
+
+.graph-area {
+  background: var(--panel);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.graph-canvas-wrap {
+  background: #1e2a4a;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 14px;
+}
+
+.temp-display {
+  text-align: center; padding: 12px;
+  background: var(--yellow-bg);
+  border: 1.5px solid #fde68a;
+  border-radius: 10px; margin-bottom: 12px; width: 100%;
+}
+
+.temp-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 38px; font-weight: 700;
+  color: var(--yellow);
+}
+
+.temp-label { font-size: 11px; color: var(--text3); font-weight: 500; }
+
+/* TEST TUBES */
+.test-tubes-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+
+.test-tube-container { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+
+.test-tube {
+  width: 34px; height: 90px;
+  border: 2px solid #cbd5e1;
+  border-top: none;
+  border-radius: 0 0 17px 17px;
+  background: rgba(255,255,255,0.6);
+  position: relative; overflow: hidden;
+  transition: all 0.3s;
+}
+
+.test-tube.current {
+  border-color: #d97706;
+  box-shadow: 0 0 0 3px rgba(217,119,6,0.2);
+}
+
+.test-tube.filled { border-color: var(--green); }
+
+.tube-liquid {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  transition: height 0.5s ease;
+  border-radius: 0 0 15px 15px;
+}
+
+.tube-label { font-size: 12px; font-weight: 700; color: var(--text3); }
+.tube-label.current { color: var(--yellow); }
+
+/* BUTTONS */
+.btn {
+  padding: 10px 20px;
+  border-radius: 8px; border: none;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 13px; font-weight: 700;
+  cursor: pointer; transition: all 0.2s;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  box-shadow: 0 3px 12px rgba(37,99,235,0.3);
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 5px 16px rgba(37,99,235,0.4); }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.btn-success {
+  background: linear-gradient(135deg, #059669, #047857);
+  color: white; box-shadow: 0 3px 10px rgba(5,150,105,0.25);
+}
+.btn-success:hover { transform: translateY(-1px); }
+
+.btn-warning {
+  background: linear-gradient(135deg, #d97706, #b45309);
+  color: white; box-shadow: 0 3px 10px rgba(217,119,6,0.25);
+}
+.btn-warning:hover { transform: translateY(-1px); }
+
+.btn-secondary {
+  background: var(--panel2); color: var(--text2);
+  border: 1.5px solid var(--border);
+}
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent2); background: #eff6ff; }
+
+.btn-capture {
+  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  color: white; font-size: 12px; padding: 7px 14px;
+  box-shadow: 0 3px 10px rgba(124,58,237,0.25);
+}
+.btn-capture:hover { transform: translateY(-1px); }
+
+/* QUIZ */
+.quiz-options { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+
+.quiz-opt {
+  background: var(--panel2);
+  border: 1.5px solid var(--border);
+  border-radius: 8px; padding: 10px 14px;
+  cursor: pointer; font-size: 13px; font-weight: 500;
+  color: var(--text2); transition: all 0.2s; text-align: left;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+.quiz-opt:hover { border-color: var(--accent); background: #eff6ff; color: var(--accent2); }
+.quiz-opt.correct { border-color: var(--green); background: var(--green-bg); color: var(--green); font-weight: 700; }
+.quiz-opt.wrong { border-color: var(--red); background: var(--red-bg); color: var(--red); }
+.quiz-opt:disabled { cursor: not-allowed; }
+
+/* HINT */
+.hint-box {
+  background: var(--yellow-bg);
+  border: 1.5px solid #fde68a;
+  border-radius: 8px; padding: 12px 16px;
+  font-size: 13px; color: #92400e;
+  margin-top: 10px; display: none; line-height: 1.6;
+}
+.hint-box.show { display: block; }
+
+/* COBALT PAPER */
+.cobalt-paper {
+  width: 100%; height: 80px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700;
+  margin: 14px 0; transition: all 1s ease;
+  background: #1d4ed8; color: rgba(255,255,255,0.9);
+  cursor: pointer; border: 2px solid #93c5fd;
+  text-align: center; line-height: 1.5;
+}
+.cobalt-paper.reacted {
+  background: #be185d; color: white;
+  border-color: #fbcfe8;
+  box-shadow: 0 0 20px rgba(190,24,93,0.4);
+}
+
+/* FILL BLANK */
+.fill-blank-text {
+  font-size: 15px; line-height: 2.8; color: var(--text2);
+  background: var(--bg2); border: 1.5px solid var(--border);
+  border-radius: 12px; padding: 20px 24px;
+}
+
+.drag-word {
+  display: inline-block;
+  background: #eff6ff; border: 1.5px solid #93c5fd;
+  border-radius: 6px; padding: 3px 12px;
+  font-size: 14px; cursor: grab; color: var(--accent2);
+  font-weight: 700; user-select: none; transition: all 0.2s;
+}
+.drag-word:hover { transform: scale(1.05); background: #dbeafe; }
+.drag-word.used { opacity: 0.3; cursor: not-allowed; pointer-events: none; }
+
+.drop-blank {
+  display: inline-block; min-width: 80px; height: 28px;
+  border-bottom: 2px solid var(--accent);
+  vertical-align: middle; text-align: center;
+  cursor: pointer; transition: all 0.2s;
+  line-height: 28px; font-size: 14px; font-weight: 700;
+  color: var(--yellow); padding: 0 6px;
+}
+.drop-blank.over { background: #eff6ff; border-radius: 4px 4px 0 0; }
+.drop-blank.filled { border-bottom-color: var(--green); color: var(--green); }
+.drop-blank.wrong-ans { border-bottom-color: var(--red); color: var(--red); }
+
+/* TOAST */
+.toast {
+  position: fixed; top: 76px; right: 20px;
+  background: var(--panel);
+  border: 1.5px solid var(--border);
+  border-radius: 12px; padding: 12px 18px;
+  font-size: 13px; font-weight: 500; color: var(--text);
+  z-index: 1000; max-width: 320px;
+  box-shadow: var(--shadow-lg);
+  transform: translateX(130%); transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+.toast.show { transform: translateX(0); }
+.toast.success { border-left: 3px solid var(--green); }
+.toast.error { border-left: 3px solid var(--red); }
+.toast.info { border-left: 3px solid var(--accent); }
+.toast.warning { border-left: 3px solid #d97706; }
+
+/* MODAL */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(15,23,42,0.55); z-index: 200;
+  align-items: center; justify-content: center;
+  backdrop-filter: blur(3px);
+}
+.modal-overlay.show { display: flex; }
+
+.modal {
+  background: var(--panel);
+  border: 1.5px solid var(--border);
+  border-radius: 20px; padding: 30px;
+  max-width: 460px; width: 90%;
+  box-shadow: var(--shadow-lg);
+  animation: modalIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes modalIn {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.modal h2 { font-size: 20px; margin-bottom: 10px; color: var(--accent2); }
+.modal p { font-size: 14px; color: var(--text2); line-height: 1.7; margin-bottom: 18px; }
+
+/* RESULT TABLE */
+.result-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+.result-table th {
+  background: var(--bg2); padding: 9px 12px;
+  text-align: left; color: var(--text2); font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+.result-table td { padding: 9px 12px; border-bottom: 1px solid var(--border); color: var(--text2); }
+.result-table tr:hover td { background: var(--panel2); }
+
+.purity-bar { height: 6px; border-radius: 3px; background: var(--bg2); overflow: hidden; margin-top: 4px; }
+.purity-fill { height: 100%; border-radius: 3px; }
+
+/* EXPERIMENT CARDS */
+.experiment-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+/* TEMP INPUT */
+.temp-input {
+  width: 90px; border: 1.5px solid var(--border);
+  padding: 7px 10px; border-radius: 7px;
+  font-size: 15px; font-weight: 700; background: var(--panel2);
+  color: var(--text); outline: none; font-family: 'JetBrains Mono', monospace;
+}
+.temp-input:focus { border-color: var(--accent); background: #eff6ff; }
+
+/* SUMMARY TEXTAREA */
+.summary-textarea {
+  width: 100%; min-height: 90px;
+  background: var(--panel2); border: 1.5px solid var(--border);
+  border-radius: 10px; padding: 12px; color: var(--text);
+  font-family: 'Noto Sans KR', sans-serif; font-size: 14px;
+  resize: vertical; outline: none; line-height: 1.7;
+  transition: border-color 0.2s;
+}
+.summary-textarea:focus { border-color: var(--accent); background: #eff6ff; }
+
+/* WORD BANK ROW */
+.word-bank-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+
+/* INFO BOX */
+.info-box {
+  background: #eff6ff; border: 1.5px solid #bfdbfe;
+  border-radius: 10px; padding: 12px 16px;
+  font-size: 13px; color: var(--accent2); line-height: 1.6;
+}
+
+.warning-box {
+  background: var(--yellow-bg); border: 1.5px solid #fde68a;
+  border-radius: 10px; padding: 12px 16px;
+  font-size: 13px; color: #92400e; line-height: 1.6;
+}
+
+.success-box {
+  background: var(--green-bg); border: 1.5px solid #a7f3d0;
+  border-radius: 10px; padding: 12px 16px;
+  font-size: 13px; color: #065f46; line-height: 1.7;
+}
+
+/* BUBBLE ANIMATION */
+@keyframes bubbleRise {
+  0% { transform: translateY(0) scale(1); opacity: 0.7; }
+  100% { transform: translateY(-50px) scale(1.8); opacity: 0; }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .sim-layout, .experiment-cards { grid-template-columns: 1fr; }
+  .assembly-area { grid-template-columns: 1fr; }
+  .main { padding: 12px; }
+  .section-title { font-size: 17px; }
+}
+
+/* FOOTER */
+footer {
+  text-align: center; padding: 28px 24px 22px;
+  color: var(--text3); font-size: 13px;
+  border-top: 2px solid var(--border);
+  margin-top: 40px; background: var(--panel);
+}
+footer strong { color: var(--accent2); }
+
+/* TUBE SWITCH BTN */
+.tube-switch-btn { margin-top: 10px; width: 100%; justify-content: center; }
+
+/* GRAPH CANVAS ON DARK BG */
+canvas { display: block; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-title">
+    <span class="flask-icon">⚗️</span>
+    <div>
+      <h1>물과 에탄올 분리하기
+        <small>끓는점 차를 이용한 증류 가상 실험실</small>
+      </h1>
+    </div>
+  </div>
+  <div style="display:flex; gap:8px; align-items:center;">
+    <button class="btn btn-capture" onclick="captureScreen()">📸 캡처</button>
+    <button class="btn btn-secondary" style="font-size:12px; color:#fff; background:rgba(255,255,255,0.15); border-color:rgba(255,255,255,0.3);" onclick="resetAll()">🔄 처음부터</button>
+  </div>
+</header>
+
+<!-- PROGRESS -->
+<div class="progress-bar">
+  <div class="phase-step">
+    <div class="phase-dot active" id="dot1" onclick="goPhase(1)">1</div>
+    <span class="phase-label active" id="label1">🔧 장치 조립</span>
+  </div>
+  <span class="phase-arrow">›</span>
+  <div class="phase-step">
+    <div class="phase-dot locked" id="dot2" onclick="goPhase(2)">2</div>
+    <span class="phase-label" id="label2">🔥 가열 실험</span>
+  </div>
+  <span class="phase-arrow">›</span>
+  <div class="phase-step">
+    <div class="phase-dot locked" id="dot3" onclick="goPhase(3)">3</div>
+    <span class="phase-label" id="label3">🔍 확인 실험</span>
+  </div>
+  <span class="phase-arrow">›</span>
+  <div class="phase-step">
+    <div class="phase-dot locked" id="dot4" onclick="goPhase(4)">4</div>
+    <span class="phase-label" id="label4">📝 결과 정리</span>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="completionModal">
+  <div class="modal">
+    <h2 id="modalTitle">🎉 단계 완료!</h2>
+    <p id="modalBody">잘 하셨습니다!</p>
+    <button class="btn btn-primary" onclick="closeModal()">다음 단계로 →</button>
+  </div>
+</div>
+
+<main class="main">
+
+<!-- ========== PHASE 1 ========== -->
+<div class="phase-panel active" id="phase1">
+  <div class="section-header">
+    <div>
+      <div class="section-title">🔧 Phase 1 — 실험 장치 조립</div>
+      <div class="section-subtitle">안전 장비를 착용한 후, 준비물을 올바른 위치에 드래그하여 배치하세요.</div>
+    </div>
+  </div>
+
+  <!-- Safety -->
+  <div class="card">
+    <div class="card-title">🦺 안전 장비 착용 체크리스트 <span class="badge" id="safetyBadge">0 / 5</span></div>
+    <div class="safety-list" id="safetyList">
+      <div class="safety-item" onclick="checkSafety(this)" data-item="보안경">🥽 보안경</div>
+      <div class="safety-item" onclick="checkSafety(this)" data-item="실험복">🥼 실험복</div>
+      <div class="safety-item" onclick="checkSafety(this)" data-item="실험용 장갑">🧤 실험용 장갑</div>
+      <div class="safety-item" onclick="checkSafety(this)" data-item="면장갑">🤍 면장갑</div>
+      <div class="safety-item" onclick="checkSafety(this)" data-item="내열 장갑">🔶 내열 장갑</div>
+    </div>
+    <div id="safetyMsg" style="font-size:13px; color:var(--text3);">⬆ 클릭하여 착용 확인하세요.</div>
+  </div>
+
+  <!-- Assembly -->
+  <div class="card">
+    <div class="card-title">🧪 실험 장치 조립 <span class="badge" id="assemblyProgress">0 / 7 배치됨</span></div>
+    <div class="assembly-area" id="assemblyAreaMain">
+
+      <!-- Parts tray -->
+      <div class="parts-tray">
+        <h3>준비물 (드래그)</h3>
+        <div class="part-item" draggable="true" data-part="가열 장치" ondragstart="dragStart(event)">🔥 가열 장치</div>
+        <div class="part-item" draggable="true" data-part="가지 달린 삼각 플라스크" ondragstart="dragStart(event)">⚗️ 가지 달린 삼각 플라스크</div>
+        <div class="part-item" draggable="true" data-part="끓임쪽" ondragstart="dragStart(event)">🔵 끓임쪽</div>
+        <div class="part-item" draggable="true" data-part="온도 센서" ondragstart="dragStart(event)">🌡️ 온도 센서</div>
+        <div class="part-item" draggable="true" data-part="고무관" ondragstart="dragStart(event)">🟤 고무관</div>
+        <div class="part-item" draggable="true" data-part="유리관" ondragstart="dragStart(event)">🔹 유리관</div>
+        <div class="part-item" draggable="true" data-part="시험관 & 시험관대" ondragstart="dragStart(event)">🧫 시험관 &amp; 시험관대</div>
+        <div class="part-item" draggable="true" data-part="얼음물 비커" ondragstart="dragStart(event)">🧊 얼음물 비커</div>
+      </div>
+
+      <!-- Lab diagram -->
+      <div class="experiment-stage" id="labStage">
+        <svg id="labSvg" viewBox="0 0 620 510" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;min-height:490px;">
+          <defs>
+            <pattern id="bgGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M24 0 L0 0 0 24" fill="none" stroke="rgba(197,208,238,0.5)" stroke-width="0.5"/>
+            </pattern>
+            <filter id="dropShadow">
+              <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="rgba(37,99,235,0.15)"/>
+            </filter>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="2.5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <rect width="620" height="510" fill="url(#bgGrid)"/>
+
+          <!-- HINT TEXT -->
+          <text id="hintText" x="310" y="255" text-anchor="middle" fill="rgba(107,114,128,0.6)" font-size="13" font-family="Noto Sans KR">준비물을 드래그하여 배치하세요</text>
+
+          <!-- ===== DROP ZONES (shown before assembly) ===== -->
+          <!-- 1. 가열 장치 drop zone -->
+          <g id="dz-heater" class="dz" ondragover="dzOver(event,'가열 장치')" ondrop="dzDrop(event,'가열 장치','dz-heater')" ondragleave="dzLeave(event)">
+            <rect x="95" y="400" width="160" height="42" rx="6" fill="rgba(239,68,68,0.08)" stroke="rgba(239,68,68,0.35)" stroke-width="1.5" stroke-dasharray="5,3"/>
+            <text class="drop-zone-label" x="175" y="425" fill="rgba(239,68,68,0.65)" font-size="11" font-family="Noto Sans KR">🔥 가열 장치 여기에</text>
+          </g>
+
+          <!-- 2. 삼각 플라스크 drop zone -->
+          <g id="dz-flask" class="dz" ondragover="dzOver(event,'가지 달린 삼각 플라스크')" ondrop="dzDrop(event,'가지 달린 삼각 플라스크','dz-flask')" ondragleave="dzLeave(event)">
+            <rect x="100" y="260" width="150" height="130" rx="8" fill="rgba(37,99,235,0.07)" stroke="rgba(37,99,235,0.35)" stroke-width="1.5" stroke-dasharray="5,3"/>
+            <text class="drop-zone-label" x="175" y="330" fill="rgba(37,99,235,0.65)" font-size="11" font-family="Noto Sans KR">⚗️ 삼각 플라스크</text>
+          </g>
+
+          <!-- 3. 끓임쪽 drop zone -->
+          <g id="dz-boiling" class="dz" ondragover="dzOver(event,'끓임쪽')" ondrop="dzDrop(event,'끓임쪽','dz-boiling')" ondragleave="dzLeave(event)">
+            <circle cx="175" cy="340" r="22" fill="rgba(124,58,237,0.07)" stroke="rgba(124,58,237,0.35)" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text class="drop-zone-label" x="175" y="344" fill="rgba(124,58,237,0.65)" font-size="10" font-family="Noto Sans KR">끓임쪽</text>
+          </g>
+
+          <!-- 4. 온도 센서 drop zone -->
+          <g id="dz-sensor" class="dz" ondragover="dzOver(event,'온도 센서')" ondrop="dzDrop(event,'온도 센서','dz-sensor')" ondragleave="dzLeave(event)">
+            <rect x="140" y="180" width="70" height="85" rx="6" fill="rgba(245,158,11,0.07)" stroke="rgba(245,158,11,0.4)" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text class="drop-zone-label" x="175" y="226" fill="rgba(245,158,11,0.7)" font-size="10" font-family="Noto Sans KR">🌡️ 온도 센서</text>
+          </g>
+
+          <!-- 5. 고무관 drop zone -->
+          <g id="dz-rubber" class="dz" ondragover="dzOver(event,'고무관')" ondrop="dzDrop(event,'고무관','dz-rubber')" ondragleave="dzLeave(event)">
+            <rect x="270" y="215" width="130" height="30" rx="6" fill="rgba(120,53,15,0.07)" stroke="rgba(120,53,15,0.35)" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text class="drop-zone-label" x="335" y="234" fill="rgba(120,53,15,0.6)" font-size="11" font-family="Noto Sans KR">🟤 고무관 연결</text>
+          </g>
+
+          <!-- 6. 유리관 drop zone -->
+          <g id="dz-glass" class="dz" ondragover="dzOver(event,'유리관')" ondrop="dzDrop(event,'유리관','dz-glass')" ondragleave="dzLeave(event)">
+            <rect x="390" y="215" width="80" height="130" rx="6" fill="rgba(8,145,178,0.07)" stroke="rgba(8,145,178,0.35)" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text class="drop-zone-label" x="430" y="285" fill="rgba(8,145,178,0.6)" font-size="10" font-family="Noto Sans KR">🔹 유리관</text>
+          </g>
+
+          <!-- 7. 얼음물 비커 drop zone -->
+          <g id="dz-ice" class="dz" ondragover="dzOver(event,'얼음물 비커')" ondrop="dzDrop(event,'얼음물 비커','dz-ice')" ondragleave="dzLeave(event)">
+            <rect x="395" y="310" width="85" height="90" rx="6" fill="rgba(6,182,212,0.07)" stroke="rgba(6,182,212,0.4)" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text class="drop-zone-label" x="437" y="360" fill="rgba(6,182,212,0.65)" font-size="10" font-family="Noto Sans KR">🧊 얼음물 비커</text>
+          </g>
+
+          <!-- 8. 시험관 drop zone -->
+          <g id="dz-tubes" class="dz" ondragover="dzOver(event,'시험관 & 시험관대')" ondrop="dzDrop(event,'시험관 & 시험관대','dz-tubes')" ondragleave="dzLeave(event)">
+            <rect x="510" y="290" width="95" height="110" rx="6" fill="rgba(5,150,105,0.07)" stroke="rgba(5,150,105,0.35)" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text class="drop-zone-label" x="557" y="350" fill="rgba(5,150,105,0.6)" font-size="10" font-family="Noto Sans KR">🧫 시험관대</text>
+          </g>
+
+          <!-- ===== ASSEMBLED DIAGRAM (hidden until complete) ===== -->
+          <g id="assembled" display="none">
+
+            <!-- 가열 장치 (핫플레이트) -->
+            <rect x="95" y="402" width="160" height="38" rx="5" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.5" filter="url(#dropShadow)"/>
+            <rect x="100" y="394" width="150" height="10" rx="3" fill="#991b1b"/>
+            <!-- Heating coil lines -->
+            <line x1="115" y1="410" x2="240" y2="410" stroke="#fca5a5" stroke-width="1.5" opacity="0.5"/>
+            <line x1="115" y1="418" x2="240" y2="418" stroke="#fca5a5" stroke-width="1.5" opacity="0.3"/>
+            <text x="175" y="428" text-anchor="middle" fill="#fecaca" font-size="11" font-weight="bold" font-family="Noto Sans KR">가열 장치</text>
+
+            <!-- Fire (animated, shown when heating) -->
+            <g id="svgFire" display="none">
+              <text x="120" y="392" font-size="18">🔥</text>
+              <text x="148" y="392" font-size="18">🔥</text>
+              <text x="176" y="392" font-size="18">🔥</text>
+              <text x="204" y="392" font-size="18">🔥</text>
+            </g>
+
+            <!-- 삼각 플라스크 body (erlenmeyer shape) -->
+            <!-- Flask bottom -->
+            <ellipse cx="175" cy="370" rx="70" ry="28" fill="rgba(219,234,254,0.6)" stroke="rgba(37,99,235,0.6)" stroke-width="2"/>
+            <!-- Flask sides -->
+            <path d="M105,370 L130,280 L220,280 L245,370" fill="rgba(219,234,254,0.5)" stroke="rgba(37,99,235,0.6)" stroke-width="2"/>
+            <!-- Flask top (neck) -->
+            <rect x="155" y="245" width="40" height="40" rx="3" fill="rgba(219,234,254,0.6)" stroke="rgba(37,99,235,0.6)" stroke-width="2"/>
+            <!-- Liquid in flask -->
+            <ellipse id="flaskLiquidBot" cx="175" cy="372" rx="65" ry="22" fill="rgba(167,139,250,0.45)"/>
+            <path id="flaskLiquidBody" d="M114,372 L133,310 L217,310 L236,372" fill="rgba(167,139,250,0.35)"/>
+            <!-- Bubbles container -->
+            <g id="svgBubbles"></g>
+
+            <!-- Cork/stopper on neck -->
+            <rect x="152" y="238" width="46" height="14" rx="4" fill="#92400e" stroke="#a16207" stroke-width="1.5"/>
+
+            <!-- 끓임쪽 (small pebbles in liquid) -->
+            <circle cx="158" cy="355" r="5" fill="#4b5563" stroke="#6b7280" stroke-width="1" opacity="0.7"/>
+            <circle cx="172" cy="360" r="4" fill="#4b5563" stroke="#6b7280" stroke-width="1" opacity="0.7"/>
+            <circle cx="188" cy="353" r="5" fill="#4b5563" stroke="#6b7280" stroke-width="1" opacity="0.7"/>
+            <text x="105" y="390" fill="#6b7280" font-size="9" font-family="Noto Sans KR">끓임쪽</text>
+
+            <!-- 물과 에탄올 혼합물 label -->
+            <text x="60" y="345" fill="#374151" font-size="9.5" font-family="Noto Sans KR" text-anchor="middle">물과 에탄올</text>
+            <text x="60" y="357" fill="#374151" font-size="9.5" font-family="Noto Sans KR" text-anchor="middle">혼합물</text>
+            <line x1="90" y1="350" x2="112" y2="345" stroke="#9ca3af" stroke-width="1"/>
+
+            <!-- 온도 센서 -->
+            <rect x="168" y="160" width="14" height="82" rx="5" fill="#fde68a" stroke="#f59e0b" stroke-width="1.5"/>
+            <circle cx="175" cy="157" r="10" fill="#ef4444" stroke="#dc2626" stroke-width="1.5"/>
+            <!-- Sensor label -->
+            <text x="190" y="170" fill="#374151" font-size="10" font-family="Noto Sans KR">온도 센서</text>
+            <line x1="189" y1="172" x2="182" y2="174" stroke="#9ca3af" stroke-width="1"/>
+            <!-- Sensor wire to tablet -->
+            <path d="M175,148 Q175,100 220,85 Q280,70 320,75" fill="none" stroke="#374151" stroke-width="1.5" stroke-dasharray="4,2"/>
+
+            <!-- 가지 (side arm) of flask -->
+            <path d="M220,260 Q240,252 265,248 Q290,244 310,238" fill="none" stroke="rgba(37,99,235,0.7)" stroke-width="3"/>
+            <!-- arm end -->
+            <circle cx="310" cy="238" r="5" fill="rgba(37,99,235,0.5)" stroke="rgba(37,99,235,0.7)" stroke-width="1.5"/>
+
+            <!-- 고무관 -->
+            <path d="M310,238 Q340,235 370,235 L400,235" fill="none" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+            <text x="340" y="228" text-anchor="middle" fill="#374151" font-size="10" font-family="Noto Sans KR">고무관</text>
+
+            <!-- 유리관 (L-shaped into ice beaker) -->
+            <!-- vertical part going into beaker -->
+            <line x1="400" y1="235" x2="440" y2="235" stroke="rgba(147,197,253,0.9)" stroke-width="3"/>
+            <line x1="440" y1="235" x2="440" y2="360" stroke="rgba(147,197,253,0.9)" stroke-width="3"/>
+            <text x="455" y="248" fill="#374151" font-size="10" font-family="Noto Sans KR">유리관</text>
+            <!-- tip label -->
+            <text x="410" y="370" fill="#6b7280" font-size="8.5" font-family="Noto Sans KR">※ 끝이 바닥에</text>
+            <text x="410" y="380" fill="#6b7280" font-size="8.5" font-family="Noto Sans KR">닿지 않게!</text>
+
+            <!-- 얼음물 비커 -->
+            <rect x="398" y="308" width="88" height="88" rx="5" fill="rgba(224,242,254,0.7)" stroke="rgba(8,145,178,0.6)" stroke-width="2"/>
+            <!-- Ice water fill -->
+            <rect x="402" y="350" width="80" height="42" rx="2" fill="rgba(147,210,240,0.5)"/>
+            <!-- Ice cubes -->
+            <rect x="408" y="325" width="18" height="18" rx="3" fill="rgba(186,230,253,0.8)" stroke="rgba(8,145,178,0.4)" stroke-width="1"/>
+            <rect x="432" y="320" width="16" height="16" rx="3" fill="rgba(186,230,253,0.8)" stroke="rgba(8,145,178,0.4)" stroke-width="1"/>
+            <rect x="452" y="327" width="14" height="14" rx="3" fill="rgba(186,230,253,0.8)" stroke="rgba(8,145,178,0.4)" stroke-width="1"/>
+            <text x="442" y="300" text-anchor="middle" fill="#374151" font-size="10" font-family="Noto Sans KR">얼음물</text>
+
+            <!-- vapor drop animation -->
+            <circle id="vaporDrop" cx="440" cy="310" r="5" fill="rgba(147,197,253,0.7)" display="none">
+              <animate attributeName="cy" values="250;360" dur="2s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0;0.8;0" dur="2s" repeatCount="indefinite"/>
+            </circle>
+
+            <!-- output tube from beaker bottom to test tube -->
+            <path d="M486,370 Q500,370 510,360 L510,340" fill="none" stroke="rgba(147,197,253,0.8)" stroke-width="2.5"/>
+
+            <!-- 시험관대 & 시험관 (가)(나)(다)(라) -->
+            <!-- rack base -->
+            <rect x="508" y="430" width="95" height="10" rx="3" fill="#6b7280"/>
+            <rect x="512" y="300" width="87" height="135" rx="4" fill="rgba(249,250,251,0.4)" stroke="rgba(107,114,128,0.4)" stroke-width="1"/>
+            <!-- rack bars -->
+            <line x1="512" y1="310" x2="599" y2="310" stroke="#9ca3af" stroke-width="1"/>
+            <line x1="512" y1="380" x2="599" y2="380" stroke="#9ca3af" stroke-width="1"/>
+
+            <!-- Test tubes -->
+            <g id="svgTubeGa">
+              <rect x="519" y="312" width="14" height="64" rx="7" fill="rgba(219,234,254,0.4)" stroke="#94a3b8" stroke-width="1.5"/>
+              <rect id="liqGa" x="521" y="370" width="10" height="4" rx="3" fill="rgba(167,139,250,0.7)"/>
+              <text x="526" y="386" text-anchor="middle" fill="#374151" font-size="9" font-weight="bold" font-family="Noto Sans KR">(가)</text>
+            </g>
+            <g id="svgTubeNa">
+              <rect x="537" y="312" width="14" height="64" rx="7" fill="rgba(219,234,254,0.4)" stroke="#94a3b8" stroke-width="1.5"/>
+              <rect id="liqNa" x="539" y="370" width="10" height="4" rx="3" fill="rgba(167,139,250,0.9)"/>
+              <text x="544" y="386" text-anchor="middle" fill="#374151" font-size="9" font-weight="bold" font-family="Noto Sans KR">(나)</text>
+            </g>
+            <g id="svgTubeDa">
+              <rect x="555" y="312" width="14" height="64" rx="7" fill="rgba(219,234,254,0.4)" stroke="#94a3b8" stroke-width="1.5"/>
+              <rect id="liqDa" x="557" y="370" width="10" height="4" rx="3" fill="rgba(147,197,253,0.7)"/>
+              <text x="562" y="386" text-anchor="middle" fill="#374151" font-size="9" font-weight="bold" font-family="Noto Sans KR">(다)</text>
+            </g>
+            <g id="svgTubeLa">
+              <rect x="573" y="312" width="14" height="64" rx="7" fill="rgba(219,234,254,0.4)" stroke="#94a3b8" stroke-width="1.5"/>
+              <rect id="liqLa" x="575" y="370" width="10" height="4" rx="3" fill="rgba(147,197,253,0.9)"/>
+              <text x="580" y="386" text-anchor="middle" fill="#374151" font-size="9" font-weight="bold" font-family="Noto Sans KR">(라)</text>
+            </g>
+
+            <!-- 시험관대 label -->
+            <text x="555" y="298" text-anchor="middle" fill="#374151" font-size="10" font-family="Noto Sans KR">시험관 & 시험관대</text>
+
+            <!-- Current tube indicator arrow -->
+            <polygon id="tubeArrow" points="526,308 521,300 531,300" fill="#d97706"/>
+
+            <!-- 스마트 기기 / tablet -->
+            <rect x="50" y="50" width="95" height="65" rx="6" fill="#1e2a4a" stroke="#374151" stroke-width="2"/>
+            <rect x="54" y="54" width="87" height="55" rx="3" fill="#0f172a"/>
+            <!-- graph mini on tablet -->
+            <path d="M57,100 L67,90 L80,90 L92,80 L105,80 L115,90 L130,90 L135,86" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="97" y="125" text-anchor="middle" fill="#374151" font-size="9" font-family="Noto Sans KR">스마트 기기</text>
+            <text x="97" y="136" text-anchor="middle" fill="#6b7280" font-size="8.5" font-family="Noto Sans KR">(온도 센서 연결)</text>
+          </g>
+        </svg>
+
+        <!-- Placement progress overlay -->
+        <div id="placementInfo" style="position:absolute; bottom:12px; left:12px; font-size:12px; color:var(--text3); background:rgba(255,255,255,0.85); padding:6px 12px; border-radius:8px; border:1px solid var(--border);">
+          준비물을 드래그하여 배치하세요
+        </div>
+      </div>
+    </div>
+
+    <!-- Boiling chip quiz (appears after placing 끓임쪽) -->
+    <div id="boilingQuizCard" style="display:none; margin-top:14px;">
+      <div class="warning-box" style="margin-bottom:10px;">
+        🤔 <strong>끓임쪽을 넣어야 하는 이유가 무엇인가요?</strong>
+      </div>
+      <div class="quiz-options" id="boilingQuizOpts">
+        <button class="quiz-opt" onclick="answerBoiling(this,false)">액체가 플라스크 밖으로 넘치지 않도록 막기 위해</button>
+        <button class="quiz-opt" onclick="answerBoiling(this,true)">액체가 갑자기 끓어오르는 돌끓음(범핑)을 방지하기 위해</button>
+        <button class="quiz-opt" onclick="answerBoiling(this,false)">에탄올의 끓는점을 낮추기 위해</button>
+        <button class="quiz-opt" onclick="answerBoiling(this,false)">가열 속도를 빠르게 하기 위해</button>
+      </div>
+    </div>
+
+    <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+      <button class="btn btn-primary" id="completeAssemblyBtn" onclick="completeAssembly()" disabled>✅ 조립 완료 → 다음 단계</button>
+      <button class="btn btn-secondary" onclick="toggleHint(1)">💡 힌트</button>
+    </div>
+    <div class="hint-box" id="hint1">
+      💡 <strong>도움말:</strong><br>
+      • 온도 센서의 끝부분이 삼각 플라스크의 <strong>가지 부분</strong>에 오게 합니다.<br>
+      • 유리관의 끝부분이 <strong>시험관 바닥에 닿지 않게</strong> 합니다.<br>
+      • 연결 순서: 삼각 플라스크 가지 → <strong>고무관</strong> → <strong>유리관</strong> → 얼음물 비커 → 시험관
+    </div>
+  </div>
+</div>
+
+<!-- ========== PHASE 2 ========== -->
+<div class="phase-panel" id="phase2">
+  <div class="section-header">
+    <div>
+      <div class="section-title">🔥 Phase 2 — 가열 & 온도 측정</div>
+      <div class="section-subtitle">가열 버튼을 눌러 실험을 시작하고, 적절한 타이밍에 시험관을 교체하세요!</div>
+    </div>
+    <button class="btn btn-capture" onclick="captureScreen()">📸 캡처</button>
+  </div>
+
+  <div class="sim-layout">
+    <!-- Left: mini flask + controls -->
+    <div class="flask-viz">
+      <div style="font-size:12px; color:var(--text3); margin-bottom:6px; font-weight:600;">현재 수집 시험관</div>
+      <div id="currentTubeLabel" style="font-size:22px; font-weight:900; color:var(--yellow); margin-bottom:10px;">(가)</div>
+
+      <!-- Mini flask SVG -->
+      <svg viewBox="0 0 200 260" width="190" height="250" style="margin-bottom:8px;">
+        <!-- Heater -->
+        <rect x="20" y="222" width="160" height="28" rx="4" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.5"/>
+        <text x="100" y="240" text-anchor="middle" fill="#fecaca" font-size="10" font-weight="bold" font-family="Noto Sans KR">가열 장치</text>
+        <!-- Fire -->
+        <g id="miniFireGroup" style="display:none;">
+          <text x="30"  y="218" font-size="18">🔥</text>
+          <text x="62"  y="218" font-size="18">🔥</text>
+          <text x="94"  y="218" font-size="18">🔥</text>
+          <text x="126" y="218" font-size="18">🔥</text>
+        </g>
+        <!-- Flask body -->
+        <path d="M38,222 L60,158 L140,158 L162,222" fill="rgba(219,234,254,0.7)" stroke="rgba(37,99,235,0.7)" stroke-width="2"/>
+        <ellipse cx="100" cy="222" rx="63" ry="20" fill="rgba(219,234,254,0.7)" stroke="rgba(37,99,235,0.7)" stroke-width="2"/>
+        <!-- Liquid -->
+        <ellipse id="miniLiquidBot" cx="100" cy="222" rx="57" ry="16" fill="rgba(167,139,250,0.5)"/>
+        <rect id="miniLiquidBody" x="64" y="185" width="72" height="37" fill="rgba(167,139,250,0.4)"/>
+        <!-- Bubbles -->
+        <g id="miniBubbles"></g>
+        <!-- Neck -->
+        <rect x="84" y="118" width="32" height="42" rx="3" fill="rgba(219,234,254,0.7)" stroke="rgba(37,99,235,0.7)" stroke-width="2"/>
+        <!-- Cork -->
+        <rect x="81" y="112" width="38" height="12" rx="4" fill="#92400e" stroke="#a16207" stroke-width="1.5"/>
+        <!-- Sensor -->
+        <rect x="95" y="82" width="10" height="34" rx="4" fill="#fde68a" stroke="#f59e0b" stroke-width="1.5"/>
+        <circle cx="100" cy="79" r="8" fill="#ef4444" stroke="#dc2626" stroke-width="1.5"/>
+        <text id="miniTempText" x="100" y="76" text-anchor="middle" fill="white" font-size="6" font-weight="bold">--</text>
+        <!-- Side arm -->
+        <path d="M144,138 Q165,130 185,128" fill="none" stroke="rgba(37,99,235,0.6)" stroke-width="2.5"/>
+        <!-- Rubber tube going right -->
+        <path d="M185,128 Q195,128 200,128" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+
+      <div class="temp-display" style="width:100%;">
+        <div class="temp-label">현재 온도</div>
+        <div class="temp-value" id="tempValue">--</div>
+        <div class="temp-label">°C</div>
+      </div>
+
+      <div style="display:flex; gap:8px; width:100%;">
+        <button class="btn btn-warning" id="heatBtn" onclick="startHeating()" style="flex:1; justify-content:center;">🔥 가열 시작</button>
+        <button class="btn btn-secondary" id="stopBtn" onclick="stopHeating()" style="display:none; flex:1; justify-content:center;">⏹ 중지</button>
+      </div>
+
+      <button class="btn btn-success tube-switch-btn" id="switchTubeBtn" onclick="switchTube()" disabled>
+        🔄 시험관 교체 (온도 변화 시)
+      </button>
+
+      <div id="tubeHint" style="font-size:12px; color:var(--text3); margin-top:8px; text-align:center; line-height:1.5;">
+        온도가 안정되면 시험관을 교체하세요
+      </div>
+    </div>
+
+    <!-- Right: Graph + tubes -->
+    <div class="graph-area">
+      <div style="font-size:14px; font-weight:700; color:var(--accent2); margin-bottom:10px;">📊 온도–시간 그래프 (실시간)</div>
+      <div class="graph-canvas-wrap">
+        <canvas id="tempGraph" width="480" height="200"></canvas>
+      </div>
+
+      <!-- Test tubes -->
+      <div style="font-size:12px; font-weight:600; color:var(--text3); margin-bottom:8px;">수집된 시험관</div>
+      <div class="test-tubes-row" id="testTubesRow">
+        <div class="test-tube-container">
+          <div class="test-tube current" id="tube-ga">
+            <div class="tube-liquid" id="liquid-ga" style="height:0%; background:rgba(167,139,250,0.7);"></div>
+          </div>
+          <div class="tube-label current" id="tlabel-ga">(가)</div>
+          <div id="tpurity-ga" style="font-size:10px; color:var(--text4);">-</div>
+        </div>
+        <div class="test-tube-container">
+          <div class="test-tube" id="tube-na">
+            <div class="tube-liquid" id="liquid-na" style="height:0%; background:rgba(167,139,250,0.9);"></div>
+          </div>
+          <div class="tube-label" id="tlabel-na">(나)</div>
+          <div id="tpurity-na" style="font-size:10px; color:var(--text4);">-</div>
+        </div>
+        <div class="test-tube-container">
+          <div class="test-tube" id="tube-da">
+            <div class="tube-liquid" id="liquid-da" style="height:0%; background:rgba(147,197,253,0.7);"></div>
+          </div>
+          <div class="tube-label" id="tlabel-da">(다)</div>
+          <div id="tpurity-da" style="font-size:10px; color:var(--text4);">-</div>
+        </div>
+        <div class="test-tube-container">
+          <div class="test-tube" id="tube-la">
+            <div class="tube-liquid" id="liquid-la" style="height:0%; background:rgba(56,189,248,0.9);"></div>
+          </div>
+          <div class="tube-label" id="tlabel-la">(라)</div>
+          <div id="tpurity-la" style="font-size:10px; color:var(--text4);">-</div>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div style="margin-top:10px; display:flex; gap:14px; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; gap:5px; font-size:11px; color:var(--text2);">
+          <div style="width:18px;height:3px;background:#7c3aed;border-radius:2px;"></div>에탄올 기화 구간
+        </div>
+        <div style="display:flex; align-items:center; gap:5px; font-size:11px; color:var(--text2);">
+          <div style="width:18px;height:3px;background:#0891b2;border-radius:2px;"></div>물 기화 구간
+        </div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <button class="btn btn-primary" id="phase2NextBtn" onclick="completePhase2()" disabled>✅ 실험 완료 → 확인 실험으로</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reasoning question -->
+  <div class="card" id="reasonCard" style="display:none; margin-top:16px;">
+    <div class="card-title">🧠 탐구 질문 — 온도가 일정한 구간</div>
+    <p style="font-size:14px; color:var(--text2); margin-bottom:10px;">그래프에서 온도가 거의 변하지 않는 구간이 있습니다. 이 구간에서는 어떤 일이 일어나고 있을까요?</p>
+    <div class="quiz-options" id="reasonOpts">
+      <button class="quiz-opt" onclick="answerReason(this,false)">가열 장치가 멈추어서 온도가 오르지 않는다.</button>
+      <button class="quiz-opt" onclick="answerReason(this,true)">액체가 기화하면서 공급된 열에너지를 흡수하므로 온도가 일정하게 유지된다.</button>
+      <button class="quiz-opt" onclick="answerReason(this,false)">온도 센서가 오작동하고 있다.</button>
+      <button class="quiz-opt" onclick="answerReason(this,false)">물과 에탄올이 화학 반응을 일으켜 새로운 물질을 만들고 있다.</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== PHASE 3 ========== -->
+<div class="phase-panel" id="phase3">
+  <div class="section-header">
+    <div>
+      <div class="section-title">🔍 Phase 3 — 확인 실험</div>
+      <div class="section-subtitle">시험관 (나)와 (라)에 모인 물질을 각각 확인해 보세요.</div>
+    </div>
+    <button class="btn btn-capture" onclick="captureScreen()">📸 캡처</button>
+  </div>
+
+  <div class="experiment-cards">
+    <!-- Smell test -->
+    <div class="card">
+      <div class="card-title">👃 과정 4 — 냄새 확인 (시험관 나)</div>
+      <div class="info-box" style="margin-bottom:14px;">
+        시험관 (나)에 모인 물질을 유리 막대에 묻혀 냄새를 맡아봅니다.
+      </div>
+
+      <p style="font-size:13px; font-weight:700; color:var(--text); margin-bottom:8px;">⚠️ 올바른 냄새 맡기 방법은?</p>
+      <div class="quiz-options" id="smellMethodOpts">
+        <button class="quiz-opt" onclick="answerSmellMethod(this,false)">시험관을 코에 가까이 대고 직접 냄새를 맡는다.</button>
+        <button class="quiz-opt" onclick="answerSmellMethod(this,true)">손으로 바람을 일으켜 간접적으로 냄새를 맡는다.</button>
+        <button class="quiz-opt" onclick="answerSmellMethod(this,false)">시험관을 세게 흔들어 냄새를 맡는다.</button>
+      </div>
+
+      <div id="smellResult" style="display:none; margin-top:14px;">
+        <p style="font-size:13px; font-weight:700; color:var(--text); margin-bottom:8px;">어떤 냄새가 났나요?</p>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answerSmell(this,true)">알코올(에탄올) 특유의 냄새</button>
+          <button class="quiz-opt" onclick="answerSmell(this,false)">무취 (냄새 없음)</button>
+          <button class="quiz-opt" onclick="answerSmell(this,false)">탄 냄새</button>
+          <button class="quiz-opt" onclick="answerSmell(this,false)">꽃향기</button>
+        </div>
+      </div>
+
+      <div id="smellConclusion" style="display:none; margin-top:12px;" class="success-box">
+        ✅ <strong>정답!</strong> 알코올 냄새가 납니다.<br>
+        시험관 (나)에는 주로 <strong>에탄올</strong>이 모였습니다.<br>
+        끓는점이 낮은 에탄올(약 78°C)이 먼저 기화하여 수집되었기 때문입니다.
+      </div>
+    </div>
+
+    <!-- Cobalt test -->
+    <div class="card">
+      <div class="card-title">🟦 과정 5 — 염화 코발트 종이 (시험관 라)</div>
+      <div class="info-box" style="margin-bottom:14px;">
+        시험관 (라)에 모인 물질을 유리 막대에 묻혀 푸른색 염화 코발트 종이에 대어 봅니다.
+      </div>
+
+      <p style="font-size:13px; font-weight:600; color:var(--text); margin-bottom:8px;">아래 염화 코발트 종이를 클릭하여 시험관 (라)의 물질을 접촉시켜 보세요!</p>
+      <div class="cobalt-paper" id="cobaltPaper" onclick="testCobalt()">
+        🟦 푸른색 염화 코발트 종이<br>
+        <span style="font-size:11px; opacity:0.8;">(클릭하여 접촉시키기)</span>
+      </div>
+
+      <div id="cobaltResult" style="display:none; margin-top:10px;">
+        <p style="font-size:13px; font-weight:700; color:var(--text); margin-bottom:8px;">색이 어떻게 변했나요?</p>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answerCobalt(this,false)">변화 없음 (파란색 그대로)</button>
+          <button class="quiz-opt" onclick="answerCobalt(this,true)">붉은색(분홍색)으로 변했다</button>
+          <button class="quiz-opt" onclick="answerCobalt(this,false)">노란색으로 변했다</button>
+          <button class="quiz-opt" onclick="answerCobalt(this,false)">투명해졌다</button>
+        </div>
+      </div>
+
+      <div id="cobaltConclusion" style="display:none; margin-top:12px;" class="success-box">
+        ✅ <strong>정답!</strong> 푸른색 → 붉은색(분홍색)으로 변했습니다.<br>
+        이는 <strong>물</strong>의 존재를 확인하는 반응입니다.<br>
+        시험관 (라)에는 주로 <strong>물</strong>이 모였습니다.
+      </div>
+    </div>
+  </div>
+
+  <!-- Advanced -->
+  <div class="card">
+    <div class="card-title">🧠 탐구 & 추론 문제</div>
+    <div style="display:grid; gap:18px;">
+      <div>
+        <p style="font-size:14px; color:var(--text2); margin-bottom:8px; line-height:1.6;">
+          <strong>Q1.</strong> 만약 에탄올 대신 끓는점이 <strong>150°C</strong>인 물질 A와 물을 혼합했다면, 어떤 물질이 먼저 기화할까요?
+        </p>
+        <div class="quiz-options" id="advQ1">
+          <button class="quiz-opt" onclick="answerAdv(this,'q1',true)">물(100°C)이 먼저 기화한다.</button>
+          <button class="quiz-opt" onclick="answerAdv(this,'q1',false)">물질 A(150°C)가 먼저 기화한다.</button>
+          <button class="quiz-opt" onclick="answerAdv(this,'q1',false)">두 물질이 동시에 기화한다.</button>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:14px; color:var(--text2); margin-bottom:8px; line-height:1.6;">
+          <strong>Q2.</strong> 어떤 경우에 증류로 혼합물을 분리하기 어려울까요?
+        </p>
+        <div class="quiz-options" id="advQ2">
+          <button class="quiz-opt" onclick="answerAdv(this,'q2',false)">두 물질의 밀도가 크게 다를 때</button>
+          <button class="quiz-opt" onclick="answerAdv(this,'q2',true)">두 물질의 끓는점이 서로 비슷할 때</button>
+          <button class="quiz-opt" onclick="answerAdv(this,'q2',false)">두 물질의 색이 다를 때</button>
+          <button class="quiz-opt" onclick="answerAdv(this,'q2',false)">두 물질의 양이 크게 다를 때</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn btn-primary" id="phase3NextBtn" onclick="completePhase3()" disabled>✅ 확인 실험 완료 → 결과 정리로</button>
+</div>
+
+<!-- ========== PHASE 4 ========== -->
+<div class="phase-panel" id="phase4">
+  <div class="section-header">
+    <div>
+      <div class="section-title">📝 Phase 4 — 결과 정리</div>
+      <div class="section-subtitle">실험 결과를 분석하고 핵심 개념을 정리하세요.</div>
+    </div>
+    <button class="btn btn-capture" onclick="captureScreen()">📸 캡처</button>
+  </div>
+
+  <!-- Graph analysis -->
+  <div class="card">
+    <div class="card-title">📊 1. 온도 변화 그래프 분석</div>
+    <p style="font-size:13px; color:var(--text2); margin-bottom:12px;">
+      아래 그래프에서 <strong style="color:#7c3aed;">에탄올 기화 구간</strong>과 <strong style="color:#0891b2;">물 기화 구간</strong>의 온도를 각각 입력하세요.
+    </p>
+    <div class="graph-canvas-wrap">
+      <canvas id="resultGraph" width="680" height="250"></canvas>
+    </div>
+    <div style="margin-top:14px; display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+      <div style="background:var(--purple-bg); border:1.5px solid #c4b5fd; border-radius:10px; padding:14px;">
+        <div style="font-size:13px; font-weight:600; color:#7c3aed; margin-bottom:6px;">첫 번째 일정 구간의 온도는?</div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <input type="number" class="temp-input" id="temp1Input" placeholder="--" oninput="checkTemp1()">
+          <span style="font-size:14px; font-weight:600; color:var(--text2);">°C</span>
+        </div>
+        <div id="temp1Feedback" style="font-size:12px; margin-top:6px; min-height:18px;"></div>
+      </div>
+      <div style="background:var(--cyan-bg); border:1.5px solid #a5f3fc; border-radius:10px; padding:14px;">
+        <div style="font-size:13px; font-weight:600; color:#0891b2; margin-bottom:6px;">두 번째 일정 구간의 온도는?</div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <input type="number" class="temp-input" id="temp2Input" placeholder="--" oninput="checkTemp2()">
+          <span style="font-size:14px; font-weight:600; color:var(--text2);">°C</span>
+        </div>
+        <div id="temp2Feedback" style="font-size:12px; margin-top:6px; min-height:18px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fill in the blank -->
+  <div class="card">
+    <div class="card-title">✏️ 2. 핵심 개념 빈칸 채우기</div>
+    <p style="font-size:13px; color:var(--text3); margin-bottom:12px;">아래 단어를 드래그하거나 클릭하여 빈칸을 채우세요.</p>
+    <div class="word-bank-row" id="wordBank">
+      <span class="drag-word" draggable="true" data-word="두" ondragstart="wordDragStart(event)">두</span>
+      <span class="drag-word" draggable="true" data-word="낮은" ondragstart="wordDragStart(event)">낮은</span>
+      <span class="drag-word" draggable="true" data-word="에탄올" ondragstart="wordDragStart(event)">에탄올</span>
+      <span class="drag-word" draggable="true" data-word="높은" ondragstart="wordDragStart(event)">높은</span>
+      <span class="drag-word" draggable="true" data-word="물" ondragstart="wordDragStart(event)">물</span>
+      <span class="drag-word" draggable="true" data-word="끓는점" ondragstart="wordDragStart(event)">끓는점</span>
+      <span class="drag-word" draggable="true" data-word="증류" ondragstart="wordDragStart(event)">증류</span>
+    </div>
+
+    <div class="fill-blank-text">
+      물과 에탄올 혼합물을 가열하면 온도가 일정한 구간이
+      <span class="drop-blank" id="blank1" data-answer="두"
+        ondragover="blankDragOver(event)" ondrop="blankDrop(event,'blank1')" ondragleave="blankDragLeave(event)"
+        onclick="blankCycle('blank1')">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>군데 나타난다.<br>
+
+      첫 번째 구간에서는 끓는점이
+      <span class="drop-blank" id="blank2" data-answer="낮은"
+        ondragover="blankDragOver(event)" ondrop="blankDrop(event,'blank2')" ondragleave="blankDragLeave(event)"
+        onclick="blankCycle('blank2')">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+      <span class="drop-blank" id="blank3" data-answer="에탄올"
+        ondragover="blankDragOver(event)" ondrop="blankDrop(event,'blank3')" ondragleave="blankDragLeave(event)"
+        onclick="blankCycle('blank3')">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>이/가 주로 기화하고,<br>
+
+      두 번째 구간에서는 끓는점이
+      <span class="drop-blank" id="blank4" data-answer="높은"
+        ondragover="blankDragOver(event)" ondrop="blankDrop(event,'blank4')" ondragleave="blankDragLeave(event)"
+        onclick="blankCycle('blank4')">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+      <span class="drop-blank" id="blank5" data-answer="물"
+        ondragover="blankDragOver(event)" ondrop="blankDrop(event,'blank5')" ondragleave="blankDragLeave(event)"
+        onclick="blankCycle('blank5')">&nbsp;&nbsp;&nbsp;&nbsp;</span>이/가 기화한다.<br>
+
+      이처럼 혼합물에서 순물질의
+      <span class="drop-blank" id="blank6" data-answer="끓는점"
+        ondragover="blankDragOver(event)" ondrop="blankDrop(event,'blank6')" ondragleave="blankDragLeave(event)"
+        onclick="blankCycle('blank6')">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+      차를 이용하여 물질을 분리하는 방법을
+      <span class="drop-blank" id="blank7" data-answer="증류"
+        ondragover="blankDragOver(event)" ondrop="blankDrop(event,'blank7')" ondragleave="blankDragLeave(event)"
+        onclick="blankCycle('blank7')">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>라고 한다.
+    </div>
+
+    <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="checkAllBlanks()">✅ 정답 확인</button>
+      <button class="btn btn-secondary" onclick="resetBlanks()">🔄 다시 시도</button>
+    </div>
+    <div id="blanksScore" style="margin-top:10px; font-size:14px; display:none; font-weight:600;"></div>
+  </div>
+
+  <!-- Summary -->
+  <div class="card">
+    <div class="card-title">🧩 3. 종합 서술 문제</div>
+    <p style="font-size:14px; color:var(--text2); margin-bottom:10px; line-height:1.6;">
+      물과 에탄올의 혼합물을 분리할 수 있는 까닭을 <strong>물질의 특성</strong>과 관련지어 설명하세요.
+    </p>
+    <textarea class="summary-textarea" id="summaryText" placeholder="예: 물과 에탄올의 끓는점이 서로 달라서..."></textarea>
+    <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="showModelAnswer()">💡 모범 답안 보기</button>
+      <button class="btn btn-capture" onclick="captureScreen()">📸 최종 캡처</button>
+    </div>
+    <div id="modelAnswer" style="display:none; margin-top:12px;" class="success-box">
+      <strong>모범 답안</strong><br>
+      물과 에탄올은 끓는점이 서로 다릅니다 (에탄올 약 78°C, 물 약 100°C). 혼합물을 가열하면 끓는점이 낮은 에탄올이 먼저 기화하고, 온도가 더 높아지면 물이 기화합니다. 이처럼 혼합물에서 서로 다른 끓는점(물질의 특성)을 이용하여 물질을 분리하는 방법을 <strong>증류</strong>라고 합니다.
+    </div>
+  </div>
+
+  <!-- Result table -->
+  <div class="card">
+    <div class="card-title">📋 4. 실험 결과 요약표</div>
+    <table class="result-table">
+      <tr>
+        <th>시험관</th>
+        <th>온도 구간</th>
+        <th>주요 물질</th>
+        <th>에탄올 순도 (약)</th>
+        <th>확인 방법 / 결과</th>
+      </tr>
+      <tr>
+        <td>(가)</td>
+        <td>실온 ~ 78°C</td>
+        <td style="color:#7c3aed; font-weight:600;">에탄올+물 혼합</td>
+        <td>
+          약 60%
+          <div class="purity-bar"><div class="purity-fill" style="width:60%; background:#7c3aed;"></div></div>
+        </td>
+        <td style="color:var(--text3);">알코올 냄새 약함</td>
+      </tr>
+      <tr style="background:#faf5ff;">
+        <td><strong style="color:#7c3aed;">⭐ (나)</strong></td>
+        <td style="color:#7c3aed; font-weight:600;">~78°C 일정 구간</td>
+        <td style="color:#7c3aed; font-weight:700;">에탄올 (주성분)</td>
+        <td>
+          약 90%
+          <div class="purity-bar"><div class="purity-fill" style="width:90%; background:#7c3aed;"></div></div>
+        </td>
+        <td style="color:#7c3aed; font-weight:600;">강한 알코올 냄새 ✓</td>
+      </tr>
+      <tr>
+        <td>(다)</td>
+        <td>78 ~ 100°C</td>
+        <td style="color:var(--text3);">에탄올+물 혼합</td>
+        <td>
+          약 30%
+          <div class="purity-bar"><div class="purity-fill" style="width:30%; background:linear-gradient(90deg,#7c3aed,#0891b2);"></div></div>
+        </td>
+        <td style="color:var(--text3);">냄새 약함</td>
+      </tr>
+      <tr style="background:#ecfeff;">
+        <td><strong style="color:#0891b2;">⭐ (라)</strong></td>
+        <td style="color:#0891b2; font-weight:600;">~100°C 일정 구간</td>
+        <td style="color:#0891b2; font-weight:700;">물 (주성분)</td>
+        <td>
+          약 5%
+          <div class="purity-bar"><div class="purity-fill" style="width:5%; background:#0891b2;"></div></div>
+        </td>
+        <td style="color:#0891b2; font-weight:600;">코발트 종이 → 분홍색 ✓</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div style="font-size:15px; margin-bottom:6px; color:#374151;">⚗️ 물과 에탄올 분리하기 가상 실험실</div>
+  <div style="color:#374151;">제작: <strong>과학체육관</strong> &amp; <strong>송쌤과학</strong></div>
+  <div style="margin-top:4px; font-size:11px; color:#9ca3af;">Last updated : 2026-02-25</div>
+</footer>
+
+<script>
+// ===== STATE =====
+const S = {
+  phase: 1,
+  unlocked: [true, false, false, false],
+  safetyCount: 0,
+  placed: {},
+  boilingDone: false,
+  heating: false,
+  heatInterval: null,
+  graphData: [],
+  time: 0,
+  temp: 20,
+  tubeIdx: 0,
+  tubeAmts: [0,0,0,0],
+  smellMethodDone: false,
+  smellDone: false,
+  cobaltDone: false,
+  advDone: {},
+  blanks: {},
+  draggingWord: null,
+  reasonDone: false,
+  hintShown: false,
+  needBoilingQuiz: false,
+};
+
+const PARTS = ['가열 장치','가지 달린 삼각 플라스크','끓임쪽','온도 센서','고무관','유리관','시험관 & 시험관대','얼음물 비커'];
+const TUBES = ['가','나','다','라'];
+const DZ_MAP = {
+  '가열 장치':'dz-heater',
+  '가지 달린 삼각 플라스크':'dz-flask',
+  '끓임쪽':'dz-boiling',
+  '온도 센서':'dz-sensor',
+  '고무관':'dz-rubber',
+  '유리관':'dz-glass',
+  '시험관 & 시험관대':'dz-tubes',
+  '얼음물 비커':'dz-ice',
+};
+
+// ===== TOAST =====
+function showToast(msg, type='info') {
+  const t = document.getElementById('toast');
+  t.innerHTML = msg;
+  t.className = `toast ${type} show`;
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove('show'), 3600);
+}
+
+// ===== PHASE =====
+function goPhase(n) {
+  if (!S.unlocked[n-1]) { showToast('이전 단계를 완료하세요!', 'warning'); return; }
+  document.querySelectorAll('.phase-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(`phase${n}`).classList.add('active');
+  S.phase = n;
+  updateProgress();
+  if (n===4) { setTimeout(drawResultGraph, 100); }
+}
+
+function updateProgress() {
+  for (let i=1;i<=4;i++) {
+    const dot = document.getElementById(`dot${i}`);
+    const lbl = document.getElementById(`label${i}`);
+    dot.className = 'phase-dot';
+    lbl.className = 'phase-label';
+    if (i === S.phase) { dot.classList.add('active'); lbl.classList.add('active'); }
+    else if (S.unlocked[i-1] && i < S.phase) { dot.classList.add('completed'); lbl.classList.add('completed'); }
+    else if (!S.unlocked[i-1]) { dot.classList.add('locked'); }
+  }
+}
+
+// ===== MODAL =====
+function showModal(title, body, nextPhase) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').textContent = body;
+  document.getElementById('completionModal').classList.add('show');
+  S._nextPhase = nextPhase;
+}
+function closeModal() {
+  document.getElementById('completionModal').classList.remove('show');
+  if (S._nextPhase) { goPhase(S._nextPhase); S._nextPhase = null; }
+}
+
+// ===== PHASE 1 =====
+function checkSafety(el) {
+  if (el.classList.contains('checked')) return;
+  el.classList.add('checked');
+  S.safetyCount++;
+  document.getElementById('safetyBadge').textContent = `${S.safetyCount} / 5`;
+  showToast(`✅ ${el.dataset.item} 착용 확인!`, 'success');
+  if (S.safetyCount >= 5) {
+    document.getElementById('safetyMsg').innerHTML = '<span style="color:#059669; font-weight:600;">✅ 모든 안전 장비 착용 완료! 이제 장치를 조립하세요.</span>';
+  }
+}
+
+function dragStart(e) { e.dataTransfer.setData('text/plain', e.target.dataset.part); }
+
+function dzOver(e, part) {
+  e.preventDefault();
+  e.currentTarget.style.opacity = '0.7';
+}
+function dzLeave(e) { e.currentTarget.style.opacity = '1'; }
+
+function dzDrop(e, expectedPart, dzId) {
+  e.preventDefault();
+  e.currentTarget.style.opacity = '1';
+  const part = e.dataTransfer.getData('text/plain');
+  if (!part) return;
+  if (part !== expectedPart) {
+    showToast(`❌ "${part}"은(는) 이 위치에 맞지 않아요.`, 'error');
+    return;
+  }
+  if (S.placed[part]) { showToast('이미 배치된 준비물입니다.', 'info'); return; }
+  placePart(part, dzId);
+}
+
+function placePart(part, dzId) {
+  S.placed[part] = true;
+  // Hide drop zone
+  document.getElementById(dzId).style.display = 'none';
+  // Mark part as placed
+  document.querySelectorAll('.part-item').forEach(p => {
+    if (p.dataset.part === part) p.classList.add('placed');
+  });
+  const count = Object.keys(S.placed).length;
+  document.getElementById('assemblyProgress').textContent = `${count} / 8 배치됨`;
+  document.getElementById('hintText').setAttribute('display', 'none');
+  document.getElementById('placementInfo').textContent = `${count}/8 배치됨`;
+
+  // Show assembled diagram progressively
+  if (count >= 4) {
+    document.getElementById('assembled').setAttribute('display', '');
+  }
+
+  showToast(`✅ "${part}" 배치 완료!`, 'success');
+
+  // Boiling chip quiz
+  if (part === '끓임쪽') {
+    document.getElementById('boilingQuizCard').style.display = 'block';
+    S.needBoilingQuiz = true;
+  }
+
+  checkAssemblyReady();
+}
+
+function answerBoiling(el, correct) {
+  document.querySelectorAll('#boilingQuizOpts .quiz-opt').forEach(o => o.disabled = true);
+  el.classList.add(correct ? 'correct' : 'wrong');
+  if (correct) {
+    S.boilingDone = true;
+    showToast('✅ 정답! 돌끓음(범핑)을 방지합니다.', 'success');
+    checkAssemblyReady();
+  } else {
+    showToast('❌ 다시 생각해보세요.', 'error');
+    setTimeout(() => {
+      document.querySelectorAll('#boilingQuizOpts .quiz-opt').forEach(o => { o.disabled = false; o.classList.remove('wrong'); });
+    }, 1400);
+  }
+}
+
+function checkAssemblyReady() {
+  const allPlaced = PARTS.every(p => S.placed[p]);
+  const boilingOk = !S.needBoilingQuiz || S.boilingDone;
+  const safetyOk = S.safetyCount >= 5;
+  if (allPlaced && boilingOk && safetyOk) {
+    document.getElementById('completeAssemblyBtn').disabled = false;
+    document.getElementById('svgFire').setAttribute('display', '');
+    showToast('🎉 모든 준비물 배치 완료! 조립 완료 버튼을 눌러주세요.', 'success');
+  } else if (allPlaced && !boilingOk) {
+    showToast('💡 끓임쪽 퀴즈에 먼저 답하세요!', 'info');
+  } else if (allPlaced && !safetyOk) {
+    showToast('💡 안전 장비를 모두 착용해야 합니다!', 'warning');
+  }
+}
+
+function completeAssembly() {
+  S.unlocked[1] = true;
+  showModal('🎉 장치 조립 완료!', '완벽하게 조립했습니다! 이제 가열 실험을 진행해 보세요.', 2);
+}
+
+function toggleHint(n) {
+  document.getElementById(`hint${n}`).classList.toggle('show');
+}
+
+// ===== PHASE 2 - HEATING =====
+function getTempForTime(t) {
+  if (t < 3) return 20 + (78-20)*(t/3)*0.95 + (Math.random()-0.5)*0.5;
+  if (t < 6) return 76.5 + Math.sin(t*2.5)*1.2 + (Math.random()-0.5)*0.5;
+  if (t < 9) return 78 + (100-78)*((t-6)/3) + (Math.random()-0.5)*0.5;
+  if (t < 13) return 99 + Math.sin(t*1.8)*0.8 + (Math.random()-0.5)*0.4;
+  return Math.min(103, 100 + (t-13)*0.5);
+}
+
+let gc = null, gctx = null;
+
+function initGraphCanvas() {
+  gc = document.getElementById('tempGraph');
+  if (!gc) return;
+  const dpr = window.devicePixelRatio || 1;
+  gc.width = gc.offsetWidth * dpr;
+  gc.height = 200 * dpr;
+  gctx = gc.getContext('2d');
+  gctx.scale(dpr, dpr);
+  drawGraph();
+}
+
+function drawGraph() {
+  if (!gctx) return;
+  const W = gc.offsetWidth, H = 200;
+  const ctx = gctx;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle = '#1e2a4a'; ctx.fillRect(0,0,W,H);
+
+  const pL=44, pR=16, pT=16, pB=34;
+  const gW=W-pL-pR, gH=H-pT-pB;
+  const maxT=15, minV=10, maxV=110;
+
+  function tx(t) { return pL + gW*(t/maxT); }
+  function ty(v) { return pT + gH - gH*((v-minV)/(maxV-minV)); }
+
+  // Grid
+  ctx.strokeStyle='rgba(255,255,255,0.07)'; ctx.lineWidth=0.5;
+  [20,40,60,78,80,100,110].forEach(v => {
+    const y=ty(v);
+    ctx.beginPath(); ctx.moveTo(pL,y); ctx.lineTo(pL+gW,y); ctx.stroke();
+    ctx.fillStyle='rgba(203,213,225,0.85)'; ctx.font='9px JetBrains Mono'; ctx.textAlign='right';
+    ctx.fillText(v+'°', pL-4, y+3);
+  });
+  for (let i=0;i<=maxT;i+=2) {
+    const x=tx(i);
+    ctx.strokeStyle='rgba(255,255,255,0.07)'; ctx.lineWidth=0.5;
+    ctx.beginPath(); ctx.moveTo(x,pT); ctx.lineTo(x,pT+gH); ctx.stroke();
+    ctx.fillStyle='rgba(203,213,225,0.75)'; ctx.textAlign='center'; ctx.font='9px Noto Sans KR';
+    ctx.fillText(i+'분', x, pT+gH+16);
+  }
+
+  // Axes
+  ctx.strokeStyle='rgba(203,213,225,0.6)'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(pL,pT); ctx.lineTo(pL,pT+gH); ctx.lineTo(pL+gW,pT+gH); ctx.stroke();
+
+  // Axis labels
+  ctx.fillStyle='rgba(203,213,225,0.8)'; ctx.font='10px Noto Sans KR'; ctx.textAlign='center';
+  ctx.fillText('시간 (분)', pL+gW/2, H-4);
+  ctx.save(); ctx.translate(11, pT+gH/2); ctx.rotate(-Math.PI/2); ctx.fillText('온도 (°C)', 0, 0); ctx.restore();
+
+  if (S.graphData.length < 2) return;
+
+  // Plateau shading
+  ctx.fillStyle='rgba(124,58,237,0.12)';
+  ctx.fillRect(tx(3), pT, tx(6)-tx(3), gH);
+  ctx.fillStyle='rgba(8,145,178,0.12)';
+  ctx.fillRect(tx(9), pT, tx(13)-tx(9), gH);
+
+  // Dashed plateau lines
+  ctx.setLineDash([4,3]);
+  ctx.strokeStyle='rgba(167,139,250,0.5)'; ctx.lineWidth=1.2;
+  ctx.beginPath(); ctx.moveTo(pL,ty(78)); ctx.lineTo(pL+gW,ty(78)); ctx.stroke();
+  ctx.strokeStyle='rgba(103,232,249,0.5)';
+  ctx.beginPath(); ctx.moveTo(pL,ty(100)); ctx.lineTo(pL+gW,ty(100)); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Curve
+  ctx.beginPath();
+  S.graphData.forEach((p,i) => {
+    const x=tx(p.t), y=ty(p.v);
+    i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+  });
+  const grad = ctx.createLinearGradient(pL,0,pL+gW,0);
+  grad.addColorStop(0,'#f59e0b');
+  grad.addColorStop(0.25,'#a78bfa');
+  grad.addColorStop(0.55,'#a78bfa');
+  grad.addColorStop(0.75,'#38bdf8');
+  grad.addColorStop(1,'#38bdf8');
+  ctx.strokeStyle=grad; ctx.lineWidth=2.5; ctx.stroke();
+
+  const maxT2 = S.graphData[S.graphData.length-1]?.t||0;
+  ctx.font='9.5px Noto Sans KR';
+  if (maxT2>4.5) {
+    ctx.fillStyle='rgba(196,181,253,0.9)'; ctx.textAlign='center';
+    ctx.fillText('~78°C (에탄올)', tx(4.5), ty(78)-8);
+  }
+  if (maxT2>11) {
+    ctx.fillStyle='rgba(103,232,249,0.9)';
+    ctx.fillText('~100°C (물)', tx(11), ty(100)-8);
+  }
+}
+
+function startHeating() {
+  if (S.heating) return;
+  S.heating = true;
+  document.getElementById('heatBtn').style.display = 'none';
+  document.getElementById('stopBtn').style.display = 'inline-flex';
+  document.getElementById('miniFireGroup').style.display = '';
+  document.getElementById('switchTubeBtn').disabled = false;
+  document.getElementById('vaporDrop').setAttribute('display','');
+
+  S.heatInterval = setInterval(() => {
+    S.time += 0.08;
+    S.temp = getTempForTime(S.time);
+    S.graphData.push({ t: S.time, v: S.temp });
+
+    document.getElementById('tempValue').textContent = S.temp.toFixed(1);
+    document.getElementById('miniTempText').textContent = Math.round(S.temp)+'°';
+
+    // tube fill
+    S.tubeAmts[S.tubeIdx] = Math.min(92, S.tubeAmts[S.tubeIdx] + 0.35);
+    updateTubeDisplay();
+    updateBubbles();
+
+    // Reason card at ~4min
+    if (S.time > 4 && !S.reasonShown) {
+      S.reasonShown = true;
+      document.getElementById('reasonCard').style.display = 'block';
+    }
+
+    // Auto-complete
+    if (S.time >= 15) {
+      stopHeating();
+      document.getElementById('phase2NextBtn').disabled = false;
+      showToast('🎯 실험 완료! 결과를 확인하고 다음 단계로 이동하세요.', 'success');
+    }
+
+    drawGraph();
+  }, 110);
+}
+
+function stopHeating() {
+  S.heating = false;
+  clearInterval(S.heatInterval);
+  document.getElementById('heatBtn').style.display = 'inline-flex';
+  document.getElementById('stopBtn').style.display = 'none';
+  document.getElementById('miniFireGroup').style.display = 'none';
+  if (S.time > 8) document.getElementById('phase2NextBtn').disabled = false;
+}
+
+let btick = 0;
+function updateBubbles() {
+  btick++;
+  const intensity = Math.max(0, (S.temp-65)/40);
+  if (intensity < 0.05) return;
+  const g = document.getElementById('miniBubbles');
+  while (g.children.length > 10) g.removeChild(g.firstChild);
+  if (btick % Math.max(1, Math.floor(8 - intensity*7)) === 0) {
+    const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx', 65+Math.random()*70);
+    c.setAttribute('cy', 190);
+    c.setAttribute('r', 1.5+Math.random()*3);
+    c.setAttribute('fill','rgba(255,255,255,0.45)');
+    c.style.animation=`bubbleRise ${0.7+Math.random()*0.6}s ease-in forwards`;
+    g.appendChild(c);
+  }
+}
+
+function switchTube() {
+  if (S.tubeIdx >= 3) { showToast('마지막 시험관입니다.', 'info'); return; }
+  const prev = TUBES[S.tubeIdx];
+  S.tubeIdx++;
+  const curr = TUBES[S.tubeIdx];
+  updateTubeActiveState();
+  document.getElementById('currentTubeLabel').textContent = `(${curr})`;
+  // Move SVG arrow
+  const arrowXs = [526,544,562,580];
+  const arrow = document.getElementById('tubeArrow');
+  if (arrow) arrow.setAttribute('points', `${arrowXs[S.tubeIdx]},308 ${arrowXs[S.tubeIdx]-5},300 ${arrowXs[S.tubeIdx]+5},300`);
+  showToast(`✅ 시험관 (${prev}) → (${curr}) 교체 완료!`, 'success');
+  const msgs = ['','💡 78°C 구간 — 에탄올이 주로 기화 중입니다!','💡 온도가 다시 오르기 시작합니다. 혼합 구간입니다.','💡 100°C 구간 — 물이 주로 기화 중입니다!'];
+  if (msgs[S.tubeIdx]) setTimeout(() => showToast(msgs[S.tubeIdx], 'info'), 600);
+}
+
+function updateTubeActiveState() {
+  const ids=['ga','na','da','la'];
+  ids.forEach((id,i) => {
+    document.getElementById(`tube-${id}`).classList.toggle('current', i===S.tubeIdx);
+    document.getElementById(`tlabel-${id}`).classList.toggle('current', i===S.tubeIdx);
+  });
+}
+
+function updateTubeDisplay() {
+  const ids=['ga','na','da','la'];
+  const colors=['rgba(167,139,250,0.7)','rgba(167,139,250,0.9)','rgba(147,197,253,0.7)','rgba(56,189,248,0.9)'];
+  ids.forEach((id,i) => {
+    document.getElementById(`liquid-${id}`).style.height = S.tubeAmts[i]+'%';
+    document.getElementById(`liquid-${id}`).style.background = colors[i];
+    if (S.tubeAmts[i] > 15) document.getElementById(`tube-${id}`).classList.add('filled');
+  });
+}
+
+function answerReason(el, correct) {
+  document.querySelectorAll('#reasonOpts .quiz-opt').forEach(o => o.disabled=true);
+  el.classList.add(correct?'correct':'wrong');
+  if (correct) { S.reasonDone=true; showToast('✅ 정답! 기화 시 열에너지를 흡수하므로 온도가 일정하게 유지됩니다.','success'); }
+  else { showToast('❌ 다시 생각해보세요!','error'); setTimeout(()=>{ document.querySelectorAll('#reasonOpts .quiz-opt').forEach(o=>{o.disabled=false;o.classList.remove('wrong')}); },1400); }
+}
+
+function completePhase2() {
+  S.unlocked[2] = true;
+  showModal('🎉 가열 실험 완료!', '온도–시간 그래프에서 두 개의 일정 구간을 관찰했군요! 이제 수집된 물질을 확인해 봅시다.', 3);
+}
+
+// ===== PHASE 3 =====
+function answerSmellMethod(el, correct) {
+  document.querySelectorAll('#smellMethodOpts .quiz-opt').forEach(o=>o.disabled=true);
+  el.classList.add(correct?'correct':'wrong');
+  if (correct) { S.smellMethodDone=true; showToast('✅ 맞아요! 화학물질 냄새는 항상 간접적으로 맡아야 합니다.','success'); document.getElementById('smellResult').style.display='block'; }
+  else { showToast('❌ 화학물질을 직접 흡입하면 위험합니다!','error'); setTimeout(()=>{ document.querySelectorAll('#smellMethodOpts .quiz-opt').forEach(o=>{o.disabled=false;o.classList.remove('wrong')}); },1400); }
+}
+
+function answerSmell(el, correct) {
+  el.closest('.quiz-options').querySelectorAll('.quiz-opt').forEach(o=>o.disabled=true);
+  el.classList.add(correct?'correct':'wrong');
+  if (correct) { S.smellDone=true; document.getElementById('smellConclusion').style.display='block'; showToast('✅ 정답!','success'); checkP3(); }
+  else { showToast('❌ 다시 생각해보세요!','error'); setTimeout(()=>{ el.closest('.quiz-options').querySelectorAll('.quiz-opt').forEach(o=>{o.disabled=false;o.classList.remove('wrong')}); },1400); }
+}
+
+function testCobalt() {
+  const p = document.getElementById('cobaltPaper');
+  if (p.classList.contains('reacted')) return;
+  p.innerHTML='🔴 붉은색(분홍색)으로 변했습니다!<br><span style="font-size:11px; opacity:0.8;">물이 존재하면 이 반응이 일어납니다.</span>';
+  p.classList.add('reacted');
+  setTimeout(()=>{ document.getElementById('cobaltResult').style.display='block'; }, 700);
+}
+
+function answerCobalt(el, correct) {
+  el.closest('.quiz-options').querySelectorAll('.quiz-opt').forEach(o=>o.disabled=true);
+  el.classList.add(correct?'correct':'wrong');
+  if (correct) { S.cobaltDone=true; document.getElementById('cobaltConclusion').style.display='block'; showToast('✅ 정답!','success'); checkP3(); }
+  else { showToast('❌ 색 변화를 다시 확인해보세요!','error'); setTimeout(()=>{ el.closest('.quiz-options').querySelectorAll('.quiz-opt').forEach(o=>{o.disabled=false;o.classList.remove('wrong')}); },1400); }
+}
+
+function answerAdv(el, qId, correct) {
+  el.closest('.quiz-options').querySelectorAll('.quiz-opt').forEach(o=>o.disabled=true);
+  el.classList.add(correct?'correct':'wrong');
+  if (correct) {
+    S.advDone[qId]=true;
+    const msgs = { q1:'✅ 맞아요! 끓는점이 낮은 물(100°C < 150°C)이 먼저 기화합니다.', q2:'✅ 맞아요! 끓는점이 비슷하면 분리가 어렵습니다.' };
+    showToast(msgs[qId], 'success');
+    checkP3();
+  } else {
+    showToast('❌ 다시 생각해보세요!', 'error');
+    setTimeout(()=>{ el.closest('.quiz-options').querySelectorAll('.quiz-opt').forEach(o=>{o.disabled=false;o.classList.remove('wrong')}); }, 1400);
+  }
+}
+
+function checkP3() {
+  if (S.smellDone && S.cobaltDone) document.getElementById('phase3NextBtn').disabled = false;
+}
+
+function completePhase3() {
+  S.unlocked[3] = true;
+  showModal('🎉 확인 실험 완료!', '시험관 (나)에서 에탄올, (라)에서 물을 확인했습니다! 이제 결과를 정리해 봅시다.', 4);
+}
+
+// ===== PHASE 4 =====
+function drawResultGraph() {
+  const cv = document.getElementById('resultGraph');
+  if (!cv) return;
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = cv.offsetWidth * dpr;
+  cv.height = 250 * dpr;
+  const ctx = cv.getContext('2d');
+  ctx.scale(dpr, dpr);
+
+  const W = cv.offsetWidth, H = 250;
+  ctx.fillStyle = '#1e2a4a'; ctx.fillRect(0,0,W,H);
+
+  const pL=48,pR=18,pT=18,pB=36;
+  const gW=W-pL-pR, gH=H-pT-pB;
+  const maxT=15, minV=10, maxV=112;
+
+  function tx(t) { return pL+gW*(t/maxT); }
+  function ty(v) { return pT+gH-gH*((v-minV)/(maxV-minV)); }
+
+  // Grid + axes
+  ctx.strokeStyle='rgba(255,255,255,0.07)'; ctx.lineWidth=0.5;
+  [20,40,60,78,80,100,110].forEach(v=>{
+    ctx.beginPath(); ctx.moveTo(pL,ty(v)); ctx.lineTo(pL+gW,ty(v)); ctx.stroke();
+    ctx.fillStyle='rgba(203,213,225,0.85)'; ctx.font='9px JetBrains Mono'; ctx.textAlign='right';
+    ctx.fillText(v+'°C', pL-4, ty(v)+3);
+  });
+  for (let i=0;i<=maxT;i+=2) {
+    ctx.beginPath(); ctx.moveTo(tx(i),pT); ctx.lineTo(tx(i),pT+gH); ctx.stroke();
+    ctx.fillStyle='rgba(203,213,225,0.75)'; ctx.textAlign='center'; ctx.font='9px Noto Sans KR';
+    ctx.fillText(i+'분', tx(i), pT+gH+18);
+  }
+  ctx.strokeStyle='rgba(203,213,225,0.6)'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(pL,pT); ctx.lineTo(pL,pT+gH); ctx.lineTo(pL+gW,pT+gH); ctx.stroke();
+  ctx.fillStyle='rgba(203,213,225,0.8)'; ctx.font='10px Noto Sans KR'; ctx.textAlign='center';
+  ctx.fillText('시간 (분)', pL+gW/2, H-4);
+  ctx.save(); ctx.translate(12,pT+gH/2); ctx.rotate(-Math.PI/2); ctx.fillText('온도 (°C)',0,0); ctx.restore();
+
+  // Plateau regions
+  ctx.fillStyle='rgba(124,58,237,0.13)'; ctx.fillRect(tx(3),pT,tx(6)-tx(3),gH);
+  ctx.fillStyle='rgba(8,145,178,0.13)'; ctx.fillRect(tx(9),pT,tx(13)-tx(9),gH);
+  ctx.setLineDash([5,3]);
+  ctx.strokeStyle='rgba(196,181,253,0.55)'; ctx.lineWidth=1.3;
+  ctx.beginPath(); ctx.moveTo(pL,ty(78)); ctx.lineTo(pL+gW,ty(78)); ctx.stroke();
+  ctx.strokeStyle='rgba(103,232,249,0.55)';
+  ctx.beginPath(); ctx.moveTo(pL,ty(100)); ctx.lineTo(pL+gW,ty(100)); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Smooth curve
+  const pts=[];
+  for (let t=0;t<=15;t+=0.04) {
+    let v;
+    if(t<3) v=20+(78-20)*(t/3)*0.95;
+    else if(t<6) v=77+Math.sin(t*2.5)*1.2;
+    else if(t<9) v=78+(100-78)*((t-6)/3);
+    else if(t<13) v=99+Math.sin(t*1.8)*0.8;
+    else v=Math.min(103,100+(t-13)*0.5);
+    pts.push({t,v});
+  }
+  ctx.beginPath();
+  pts.forEach((p,i)=>{ i===0?ctx.moveTo(tx(p.t),ty(p.v)):ctx.lineTo(tx(p.t),ty(p.v)); });
+  const grad=ctx.createLinearGradient(pL,0,pL+gW,0);
+  grad.addColorStop(0,'#f59e0b'); grad.addColorStop(0.3,'#a78bfa');
+  grad.addColorStop(0.65,'#a78bfa'); grad.addColorStop(0.82,'#38bdf8'); grad.addColorStop(1,'#38bdf8');
+  ctx.strokeStyle=grad; ctx.lineWidth=2.5; ctx.stroke();
+
+  // Labels
+  ctx.font='10px Noto Sans KR'; ctx.textAlign='center';
+  ctx.fillStyle='rgba(196,181,253,0.95)'; ctx.fillText('에탄올 기화 구간(~78°C)', tx(4.5), ty(78)-10);
+  ctx.fillStyle='rgba(103,232,249,0.95)'; ctx.fillText('물 기화 구간(~100°C)', tx(11), ty(100)-10);
+
+  // Tube labels at bottom
+  const tl=['(가) 수집','(나) 수집','(다) 수집','(라) 수집'];
+  const tc=['rgba(196,181,253,0.6)','rgba(196,181,253,0.9)','rgba(147,197,253,0.6)','rgba(103,232,249,0.8)'];
+  tl.forEach((l,i)=>{
+    ctx.fillStyle=tc[i]; ctx.font='8.5px Noto Sans KR';
+    ctx.fillText(l, tx(i*3+1.5), pT+gH-6);
+  });
+}
+
+function checkTemp1() {
+  const v=parseInt(document.getElementById('temp1Input').value);
+  const fb=document.getElementById('temp1Feedback');
+  if (v>=75&&v<=80) fb.innerHTML='<span style="color:#059669; font-weight:600;">✅ 정답! 에탄올의 끓는점 약 78°C</span>';
+  else if (v) fb.innerHTML='<span style="color:#dc2626;">❌ 에탄올의 끓는점과 관련이 있습니다.</span>';
+}
+function checkTemp2() {
+  const v=parseInt(document.getElementById('temp2Input').value);
+  const fb=document.getElementById('temp2Feedback');
+  if (v>=98&&v<=102) fb.innerHTML='<span style="color:#059669; font-weight:600;">✅ 정답! 물의 끓는점 약 100°C</span>';
+  else if (v) fb.innerHTML='<span style="color:#dc2626;">❌ 물의 끓는점과 관련이 있습니다.</span>';
+}
+
+// ===== FILL BLANK =====
+let draggingWord = null;
+function wordDragStart(e) { draggingWord = e.target.dataset.word; e.dataTransfer.setData('text/plain', draggingWord); }
+function blankDragOver(e) { e.preventDefault(); e.currentTarget.classList.add('over'); }
+function blankDragLeave(e) { e.currentTarget.classList.remove('over'); }
+function blankDrop(e, id) {
+  e.preventDefault();
+  const w = e.dataTransfer.getData('text/plain') || draggingWord;
+  if (w) setBlank(id, w);
+}
+function blankCycle(id) {
+  const words=['두','낮은','에탄올','높은','물','끓는점','증류'];
+  const cur = document.getElementById(id).dataset.current || '';
+  const idx = words.indexOf(cur);
+  setBlank(id, words[(idx+1)%words.length]);
+}
+function setBlank(id, word) {
+  const blank=document.getElementById(id);
+  const prev=blank.dataset.current;
+  if (prev) document.querySelectorAll('.drag-word').forEach(w=>{ if(w.dataset.word===prev) w.classList.remove('used'); });
+  blank.textContent=word; blank.dataset.current=word;
+  blank.classList.add('filled'); blank.classList.remove('wrong-ans','over');
+  blank.style.color=''; blank.style.borderBottomColor='';
+  document.querySelectorAll('.drag-word').forEach(w=>{ if(w.dataset.word===word) w.classList.add('used'); });
+  S.blanks[id]=word;
+}
+function checkAllBlanks() {
+  const ans={blank1:'두',blank2:'낮은',blank3:'에탄올',blank4:'높은',blank5:'물',blank6:'끓는점',blank7:'증류'};
+  let ok=0;
+  Object.keys(ans).forEach(id=>{
+    const blank=document.getElementById(id);
+    if (S.blanks[id]===ans[id]) {
+      blank.style.borderBottomColor='#059669'; blank.style.color='#059669'; ok++;
+    } else {
+      blank.classList.add('wrong-ans'); blank.style.borderBottomColor='#dc2626'; blank.style.color='#dc2626';
+    }
+  });
+  const sc=document.getElementById('blanksScore'); sc.style.display='block';
+  sc.innerHTML = ok===7
+    ? '<span style="color:#059669;">🎉 모두 정답! 7/7 완벽합니다!</span>'
+    : `<span style="color:#b45309;">📝 ${ok}/7 정답. 틀린 빈칸을 다시 확인하세요.</span>`;
+}
+function resetBlanks() {
+  ['blank1','blank2','blank3','blank4','blank5','blank6','blank7'].forEach(id=>{
+    const b=document.getElementById(id); b.textContent=''; b.dataset.current='';
+    b.classList.remove('filled','wrong-ans'); b.style.color=''; b.style.borderBottomColor='';
+    b.innerHTML='&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
+    S.blanks[id]='';
+  });
+  document.querySelectorAll('.drag-word').forEach(w=>w.classList.remove('used'));
+  document.getElementById('blanksScore').style.display='none';
+}
+function showModelAnswer() {
+  const m=document.getElementById('modelAnswer'); m.style.display='block';
+  m.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// ===== CAPTURE =====
+function captureScreen() {
+  if (typeof html2canvas !== 'undefined') {
+    const el = document.getElementById(`phase${S.phase}`);
+    showToast('📸 캡처 중...', 'info');
+    html2canvas(el, { backgroundColor:'#f0f4ff', scale:1.5, useCORS:true }).then(canvas=>{
+      const link=document.createElement('a');
+      link.download=`증류실험_Phase${S.phase}.png`;
+      link.href=canvas.toDataURL('image/png');
+      link.click();
+      showToast('✅ 캡처 완료!', 'success');
+    }).catch(()=>{ window.print(); });
+  } else { window.print(); }
+}
+
+function resetAll() {
+  if (!confirm('처음부터 다시 시작하시겠습니까?')) return;
+  location.reload();
+}
+
+// ===== INIT =====
+window.addEventListener('load', () => {
+  initGraphCanvas();
+  updateProgress();
+});
+
+window.addEventListener('resize', () => {
+  if (S.phase===2) { initGraphCanvas(); }
+  if (S.phase===4) drawResultGraph();
+});
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</body>
+</html>
